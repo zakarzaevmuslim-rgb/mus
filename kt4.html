@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ithub.caspian - IT образование</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #f0f0f0;
+            background-color: #1a0a2a;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #2a0a4a;
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #6b21ff;
+            box-shadow: 0 4px 12px rgba(107, 33, 255, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #8b5cf6, #6b21ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo span {
+            color: #c4b5fd;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2a0a4a 0%, #3a1a6a 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(107, 33, 255, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: #c4b5fd;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd6fe;
+            line-height: 1.8;
+        }
+
+        .services {
+            padding: 80px 0;
+            background-color: #1a0a2a;
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(107, 33, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #a78bfa;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title p {
+            color: #c4b5fd;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 17px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #2a0a4a, #3a1a6a);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid #5b21b6;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.1) 100%);
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(107, 33, 255, 0.2);
+            border-color: #8b5cf6;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #a78bfa;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: #ddd6fe;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .section-title h2 {
+                font-size: 24px;
+            }
+
+            .service-card {
+                padding: 25px 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">ithub.<span>caspian</span></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Освой профессию будущего в IT-сфере</h1>
+            <p>ithub.caspian предлагает современное IT-образование с практическим подходом. Под руководством экспертов
+                индустрии вы освоите самые востребованные технологии и методики разработки.</p>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Направления обучения</h2>
+                <p>Полный спектр образовательных программ в сфере информационных технологий и программирования</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Веб-разработка</h3>
+                    <p>Создание современных веб-приложений с использованием HTML5, CSS3, JavaScript, React, Vue.js и
+                        Node.js. Full-stack подход.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Мобильная разработка</h3>
+                    <p>Разработка нативных приложений для iOS (Swift) и Android (Kotlin), а также кросс-платформенных
+                        решений на Flutter и React Native.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Data Science</h3>
+                    <p>Анализ данных, машинное обучение, нейросети и искусственный интеллект с использованием Python,
+                        TensorFlow и PyTorch.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Кибербезопасность</h3>
+                    <p>Защита информационных систем, этичный хакинг, анализ уязвимостей и построение безопасных
+                        архитектур.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Базы данных</h3>
+                    <p>Проектирование, администрирование и оптимизация SQL (PostgreSQL, MySQL) и NoSQL (MongoDB, Redis)
+                        баз данных.</p>
+                </div>
+                <div class="service-card">
+                    <h3>DevOps & Cloud</h3>
+                    <p>DevOps практики, CI/CD, контейнеризация (Docker, Kubernetes), облачные платформы (AWS, Azure,
+                        GCP).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
